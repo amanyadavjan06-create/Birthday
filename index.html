@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Yutka 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd3a5);
+    overflow:hidden;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:35px 25px;
+    width:100%;
+    max-width:420px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.2);
+    animation:fadeIn 1.5s ease;
+}
+
+h1{
+    color:white;
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.name{
+    color:#fff700;
+    font-weight:700;
+}
+
+p{
+    color:white;
+    font-size:1rem;
+    margin:18px 0;
+    line-height:1.5;
+}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4d79;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff4d79;
+    color:white;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:500px){
+    h1{
+        font-size:1.6rem;
+    }
+
+    p{
+        font-size:0.9rem;
+    }
+
+    .container{
+        padding:25px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎂 Happy Birthday <span class="name">Yutka</span> 🎉</h1>
+    <p>
+        Wishing you a day filled with happiness, love, laughter,  
+        and beautiful memories.  
+        May all your dreams come true ✨💖
+    </p>
+    <button onclick="startConfetti()">Celebrate 🎊</button>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createParticles() {
+    particles = [];
+    for(let i=0;i<200;i++){
+        particles.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height-canvas.height,
+            size: Math.random()*8+2,
+            speed: Math.random()*3+2,
+            color: `hsl(${Math.random()*360},100%,60%)`
+        });
+    }
+}
+
+function drawParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+        p.y += p.speed;
+
+        if(p.y > canvas.height){
+            p.y = -10;
+            p.x = Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(drawParticles);
+}
+
+function startConfetti(){
+    createParticles();
+    drawParticles();
+}
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
